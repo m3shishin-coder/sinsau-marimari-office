@@ -163,9 +163,9 @@
       g.setAttribute('tabindex', '0');
       g.setAttribute('role', 'button');
       g.setAttribute('aria-label', `${p.name}, ${p.role}`);
-      g.addEventListener('click', () => select(key));
+      g.addEventListener('click', () => select(key, true));
       g.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(key); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(key, true); }
       });
     });
   }
@@ -202,7 +202,7 @@
     $('#panelNote').textContent = p.note;
   }
 
-  function select(key) {
+  function select(key, fromUser = false) {
     const p = PEOPLE[key];
     if (!p) return;
     current = key;
@@ -214,7 +214,7 @@
     const cap = $('#officeCaption');
     if (cap) cap.innerHTML = `<b>${p.name}</b> · ${p.tags} — ${p.bubbleOpen}`;
     const hint = $('.office-hint');
-    if (hint) hint.classList.add('hide');
+    if (hint && fromUser) hint.classList.add('hide');
   }
 
   /* ── 채팅 ─────────────────────────────────────────────── */
@@ -241,7 +241,7 @@
         <span class="msg-top"><span class="msg-name">${p.name}</span><span class="msg-time">${entry.time}</span></span>
         <span class="msg-text">${entry.text}</span>
       </span>`;
-    el.querySelector('.msg-avatar').addEventListener('click', () => select(entry.who));
+    el.querySelector('.msg-avatar').addEventListener('click', () => select(entry.who, true));
     return el;
   }
 
@@ -351,7 +351,7 @@
   buildBubbles();
   wireCharacters();
   renderPanel(current);
-  $$('.who').forEach((b) => b.addEventListener('click', () => select(b.dataset.char)));
-  $$('.bubble').forEach((b) => b.addEventListener('click', () => select(b.dataset.char)));
+  $$('.who').forEach((b) => b.addEventListener('click', () => select(b.dataset.char, true)));
+  $$('.bubble').forEach((b) => b.addEventListener('click', () => select(b.dataset.char, true)));
   select(current);
 })();
