@@ -203,7 +203,8 @@
   }
 
   function select(key) {
-    if (!PEOPLE[key]) return;
+    const p = PEOPLE[key];
+    if (!p) return;
     current = key;
     $$('g[data-char]').forEach((g) => g.classList.toggle('selected', g.dataset.char === key));
     $$('.who').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.char === key)));
@@ -253,6 +254,7 @@
   }).format(new Date());
 
   let chatStarted = false;
+  let afterScript = null;
   function playChat() {
     if (chatStarted) return;
     chatStarted = true;
@@ -263,7 +265,11 @@
 
     let i = 0;
     const step = () => {
-      if (i >= CHAT.length) { typingEl.hidden = true; return; }
+      if (i >= CHAT.length) {
+        typingEl.hidden = true;
+        if (afterScript) { const fn = afterScript; afterScript = null; fn(); }
+        return;
+      }
       const entry = CHAT[i];
       typingWho.textContent = PEOPLE[entry.who].name;
       typingEl.hidden = false;
@@ -296,37 +302,49 @@
     const input = $('#chatInput');
     const text = input.value.trim();
     if (!text) return;
-    if (!chatStarted) { playChat(); }
     const el = msgNode({ who: 'me', time: nowTime(), text });
     el.style.animation = 'none';
     el.style.opacity = '1';
     el.style.transform = 'none';
-    logEl.appendChild(el);
     input.value = '';
-    logEl.scrollTop = logEl.scrollHeight;
 
     const who = current;
     const pool = REPLIES[who];
     const reply = pool[replyIdx[who] % pool.length];
     replyIdx[who] += 1;
 
-    setTimeout(() => {
-      typingWho.textContent = PEOPLE[who].name;
-      typingEl.hidden = false;
-      logEl.appendChild(typingEl);
+    const appendMine = () => {
+      logEl.appendChild(el);
       logEl.scrollTop = logEl.scrollHeight;
+    };
+
+    const doReply = () => {
       setTimeout(() => {
-        typingEl.hidden = true;
-        const node = msgNode({ who, time: nowTime(), text: reply });
-        node.style.animation = 'none';
-        node.style.opacity = '1';
-        node.style.transform = 'none';
-        logEl.appendChild(node);
+        typingWho.textContent = PEOPLE[who].name;
+        typingEl.hidden = false;
+        logEl.appendChild(typingEl);
         logEl.scrollTop = logEl.scrollHeight;
-        const meta = $('.chat-meta');
-        if (meta) meta.textContent = `3명 참여 · ${logEl.querySelectorAll('.msg').length}개`;
-      }, 900);
-    }, 420);
+        setTimeout(() => {
+          typingEl.hidden = true;
+          const node = msgNode({ who, time: nowTime(), text: reply });
+          node.style.animation = 'none';
+          node.style.opacity = '1';
+          node.style.transform = 'none';
+          logEl.appendChild(node);
+          logEl.scrollTop = logEl.scrollHeight;
+          const meta = $('.chat-meta');
+          if (meta) meta.textContent = `3명 참여 · ${logEl.querySelectorAll('.msg').length}개`;
+        }, 900);
+      }, 420);
+    };
+
+    if (!chatStarted) {
+      afterScript = () => { appendMine(); doReply(); };
+      playChat();
+    } else {
+      appendMine();
+      doReply();
+    }
   });
 
   /* ── 시작 ─────────────────────────────────────────────── */
