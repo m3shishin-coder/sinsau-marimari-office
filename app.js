@@ -210,6 +210,8 @@
     refreshBubbles();
     renderPanel(key);
     $('#office').classList.add('touched');
+    const cap = $('#officeCaption');
+    if (cap) cap.innerHTML = `<b>${p.name}</b> · ${p.tags} — ${p.bubbleOpen}`;
     const hint = $('.office-hint');
     if (hint) hint.classList.add('hide');
   }
