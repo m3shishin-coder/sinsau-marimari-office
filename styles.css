@@ -102,7 +102,7 @@ h1 .hl{background:linear-gradient(transparent 58%,#FFE39A 58%,#FFE39A 92%,transp
 .card:nth-child(4){--tint:#E9FAF1;--c:#3FA377}
 
 /* ── stage */
-.stage{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(330px,.95fr);gap:14px;align-items:start}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,.92fr);gap:14px;align-items:start}
 
 .office-wrap{
   container-type:inline-size;
@@ -143,7 +143,7 @@ g[data-char]:focus-visible .spot{opacity:.9}
 .bubble{
   position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);
   transform:translate(-50%,-100%);pointer-events:auto;
-  width:22.5cqi;min-width:96px;max-width:230px;
+  width:25cqi;min-width:92px;max-width:172px;
   border:0;background:none;padding:0;font-family:inherit;text-align:left;cursor:pointer;
   transition:transform .28s cubic-bezier(.3,1.4,.5,1);
 }
@@ -160,10 +160,10 @@ g[data-char]:focus-visible .spot{opacity:.9}
   width:11px;height:11px;background:#FFF;border-right:1.5px solid #F0DCC6;border-bottom:1.5px solid #F0DCC6;
   transform:rotate(45deg);border-bottom-right-radius:2px;
 }
-.bubble-name{display:flex;align-items:center;gap:5px;font-size:9.6px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
+.bubble-name{display:flex;align-items:center;gap:5px;font-size:9.4px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
 .bubble-name i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
 .bubble-name em{font-style:normal;font-weight:600;font-size:8.6px;color:var(--ink-3);margin-left:auto}
-.bubble-text{display:block;margin-top:3px;font-size:10.4px;line-height:1.5;color:#5C4B42;letter-spacing:-.01em;word-break:keep-all}
+.bubble-text{display:block;margin-top:2px;font-size:10.2px;line-height:1.45;color:#5C4B42;letter-spacing:-.01em;word-break:keep-all}
 .bubble.active{transform:translate(-50%,-100%) scale(1.06);z-index:3}
 .bubble.active .bubble-card{border-color:var(--c);border-width:2px;box-shadow:0 10px 26px rgba(150,105,70,.2),0 0 0 4px rgba(255,255,255,.6)}
 .bubble.active .bubble-card::after{border-color:var(--c);border-width:0 2px 2px 0}
@@ -307,7 +307,7 @@ g[data-char]:focus-visible .spot{opacity:.9}
   .stage{grid-template-columns:1fr}
   .panel{position:static}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bubble{width:24cqi}
+  .bubble{width:26cqi;max-width:190px}
 }
 @media (max-width:640px){
   .site-header{padding:10px 14px}
@@ -325,7 +325,8 @@ g[data-char]:focus-visible .spot{opacity:.9}
   .who b{font-size:11px}
   .who small{display:none}
   .who{padding:7px 8px;align-items:center;text-align:center}
-  .bubble{width:27cqi;max-width:150px}
+  .bubble{width:auto;min-width:0;max-width:40cqi}
+  .bubble.active{max-width:56cqi}
   .bubble-name{font-size:8.8px}
   .bubble-text{font-size:9.2px;line-height:1.45}
   .bubble:not(.active) .bubble-text{display:none}
