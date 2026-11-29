@@ -24,6 +24,7 @@ html{scroll-behavior:smooth}
 body{
   margin:0;padding:0;background:var(--bg);color:var(--ink);
   font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:break-word;
   overflow-x:hidden;
 }
 body::selection{background:#FFE39A}
