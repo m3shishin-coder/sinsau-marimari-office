@@ -69,10 +69,44 @@
         ['—', '당근 지역 광고 시험안 — 예산 정해지면 시작', '대기']
       ],
       note: '배달가 인상 폭, 영업시간 조정, 재주문 할인 예산처럼 돈이 걸린 일은 정리만 해 두고 사장님 확인을 받은 뒤에 움직입니다.'
+    },
+    chatgpt: {
+      name: 'ChatGPT',
+      role: '외부 AI 참석자 · 검증 담당',
+      tags: '토론 · 반론 · 검증',
+      color: '#9ED9C4',
+      tint: '#EAF8F3',
+      state: '대기 중',
+      dateLabel: '업무 배정 전',
+      bubble: '토론에서 근거와 반론을 점검합니다. 실제 업무는 아직 배정 전이에요.',
+      bubbleOpen: '업무 배정 전입니다. 배정되면 이 자리에 진행 내역이 올라옵니다.',
+      anchor: { x: 10.3, y: 38.3 },
+      duties: ['안건에 대한 반론·근거 점검', '가정(전제) 타당성 확인', '업무 배정 대기 (리뷰 답글 초안 등)'],
+      timeline: [
+        ['—', '비서실 합류 · 업무 배정 대기', '대기']
+      ],
+      note: '초안은 작성만 하고, 게시·발송은 사장님 승인 뒤에만 진행합니다.'
+    },
+    claude: {
+      name: 'Claude',
+      role: '외부 AI 참석자 · 전제 점검 담당',
+      tags: '토론 · 전제 점검 · 실행안',
+      color: '#F4A97E',
+      tint: '#FFF1E8',
+      state: '대기 중',
+      dateLabel: '업무 배정 전',
+      bubble: '토론에서 전제를 점검하고 실행안의 실현 가능성을 따집니다.',
+      bubbleOpen: '업무 배정 전입니다. 배정되면 이 자리에 진행 내역이 올라옵니다.',
+      anchor: { x: 10.3, y: 56.7 },
+      duties: ['안건의 전제 목록화 및 검증 여부 표시', '실행안의 비용·시간·인력 점검', '업무 배정 대기 (스레드 문구 검수 등)'],
+      timeline: [
+        ['—', '비서실 합류 · 업무 배정 대기', '대기']
+      ],
+      note: '근거가 없는 주장은 가설로 표시하고, 실행안은 실현 가능성을 먼저 따집니다.'
     }
   };
 
-  const ORDER = ['mari', 'marini', 'mari2'];
+  const ORDER = ['mari', 'marini', 'mari2', 'chatgpt', 'claude'];
 
   /* ── 비서실 한마디 ─────────────────────────────────────── */
   const CHAT = [
@@ -89,6 +123,8 @@
   ];
 
   const REPLIES = {
+    chatgpt: ['배정되면 근거와 반론부터 점검하겠습니다.'],
+    claude: ['배정되면 전제 목록부터 만들겠습니다.'],
     mari: ['네 사장님! 17시 30분 신사우 차례 준비해서 초안 먼저 보여 드릴게요.',
       '확인했습니다. 오늘 글 반응 보고 내일 첫 줄 더 세게 잡아볼게요.',
       '그건 오늘 안으로 정리해서 내일 아침에 보고드리겠습니다.'],
@@ -110,7 +146,7 @@
     <path d="M17.6 23.4c1.4 1.2 2.8 1.2 4.2 0" stroke="#3B2E2A" stroke-width="1.5" fill="none" stroke-linecap="round"/>${extra}</svg>`;
 
   let current = 'mari';
-  let replyIdx = { mari: 0, marini: 0, mari2: 0 };
+  let replyIdx = { mari: 0, marini: 0, mari2: 0, chatgpt: 0, claude: 0 };
 
   /* ── 시계 ─────────────────────────────────────────────── */
   const clockEl = $('#clock');
@@ -333,7 +369,7 @@
           logEl.appendChild(node);
           logEl.scrollTop = logEl.scrollHeight;
           const meta = $('.chat-meta');
-          if (meta) meta.textContent = `3명 참여 · ${logEl.querySelectorAll('.msg').length}개`;
+          if (meta) meta.textContent = `5명 참여 · ${logEl.querySelectorAll('.msg').length}개`;
         }, 900);
       }, 420);
     };

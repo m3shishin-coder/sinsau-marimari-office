@@ -107,8 +107,8 @@ h1 .hl{background:linear-gradient(transparent 58%,#FFE39A 58%,#FFE39A 92%,transp
 
 .office-wrap{
   container-type:inline-size;
-  background:linear-gradient(165deg,#FFF8EE 0%,#FFEEDF 55%,#FDE7D6 100%);
-  border:1px solid #F3E0CC;border-radius:var(--r);
+  background:#0C121C;
+  border:1px solid #1E2A3C;border-radius:var(--r);
   box-shadow:var(--shadow-2);padding:6px 6px 0;overflow:hidden;
 }
 .office{position:relative;margin:0 auto}
@@ -347,3 +347,8 @@ g[data-char]:focus-visible .spot{opacity:.9}
   .msg{opacity:1;transform:none;animation:none}
   *{scroll-behavior:auto!important}
 }
+
+/* 탑뷰 다크 오피스 — 말풍선은 어두운 배경에서 읽히도록 */
+.office-wrap .bubble-card{background:#FFFFFF}
+.who-strip{flex-wrap:wrap}
+.who{flex:1 1 calc(20% - 8px);min-width:110px}
